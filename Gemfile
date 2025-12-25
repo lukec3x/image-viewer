@@ -64,4 +64,6 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  # Pin minitest to 5.x until Rails 8 is compatible with minitest 6.0
+  gem "minitest", "~> 5.25"
 end
