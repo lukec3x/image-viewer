@@ -25,24 +25,51 @@
 </div>
 
 <% if @images.any? %>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-  <% @images.each do |image| %>
-  <div class="col">
-    <%= link_to image_path(image), class: "text-decoration-none" do %>
-    <div class="card card-custom h-100 border rounded-4 overflow-hidden">
-      <div class="ratio ratio-1x1 bg-dark">
-        <img src="<%= image_url_for(image) %>" class="w-100 h-100 object-fit-cover" alt="<%= image.title %>" loading="lazy">
+<div class="images-full-width">
+  <div class="d-flex flex-wrap gap-3 align-items-start justify-content-center px-3">
+    <% @images.each do |image| %>
+    <div class="image-container">
+      <%= link_to image_path(image), class: "text-decoration-none" do %>
+      <div class="card card-custom border rounded-3 overflow-hidden">
+        <div class="bg-dark">
+          <img src="<%= image_url_for(image) %>" class="image-real-size" alt="<%= image.title %>" loading="lazy">
+        </div>
+        <div class="card-body py-2">
+          <h6 class="card-title mb-0 text-white fw-semibold text-truncate" style="max-width: 200px;">
+            <%= image.title %>
+          </h6>
+        </div>
       </div>
-      <div class="card-body">
-        <h6 class="card-title mb-0 text-white fw-semibold text-truncate">
-          <%= image.title %>
-        </h6>
-      </div>
+      <% end %>
     </div>
     <% end %>
   </div>
-  <% end %>
 </div>
+
+<style>
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .images-full-width {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .image-real-size {
+    max-height: calc(100vh - 250px);
+    width: auto;
+    height: auto;
+    display: block;
+  }
+
+  .image-container {
+    flex-shrink: 0;
+  }
+</style>
 <% else %>
 <div class="text-center py-5">
   <div class="surface-bg rounded-4 p-5 d-inline-block">
