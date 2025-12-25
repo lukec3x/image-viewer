@@ -1,5 +1,5 @@
 class ImagesController < ApplicationController
-  before_action :set_image, only: %i[ show edit update destroy ]
+  before_action :set_image, only: %i[ show edit update destroy file ]
 
   # GET /images or /images.json
   def index
@@ -8,6 +8,18 @@ class ImagesController < ApplicationController
 
   # GET /images/1 or /images/1.json
   def show
+  end
+
+  # GET /images/1/file
+  def file
+    base_path = ENV.fetch("IMAGE_PATH", "")
+    file_path = File.join(base_path, @image.folder.name, @image.title)
+
+    if File.exist?(file_path)
+      send_file file_path, disposition: "inline"
+    else
+      head :not_found
+    end
   end
 
   # GET /images/new

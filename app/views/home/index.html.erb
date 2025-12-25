@@ -1,0 +1,42 @@
+<div class="mb-4">
+  <h1 class="fw-bold mb-1">
+    <i class="bi bi-folder2-open text-primary me-2"></i>
+    Minhas Pastas
+  </h1>
+  <p class="text-secondary mb-0">Selecione uma pasta para visualizar as imagens</p>
+</div>
+
+<% if @folders.any? %>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+  <% @folders.each do |folder| %>
+  <div class="col">
+    <%= link_to home_path(folder), class: "text-decoration-none" do %>
+    <div class="card card-custom h-100 border rounded-4 p-4">
+      <div class="d-flex flex-column align-items-center text-center">
+        <div class="folder-icon rounded-3 d-flex align-items-center justify-content-center mb-3">
+          <i class="bi bi-folder-fill text-white fs-2"></i>
+        </div>
+        <h5 class="card-title mb-2 text-white fw-semibold"><%= folder.name %></h5>
+        <span class="badge bg-primary bg-opacity-25 text-primary">
+          <i class="bi bi-image me-1"></i>
+          <%= folder.images.active.count %> imagens
+        </span>
+      </div>
+    </div>
+    <% end %>
+  </div>
+  <% end %>
+</div>
+<% else %>
+<div class="text-center py-5">
+  <div class="surface-bg rounded-4 p-5 d-inline-block">
+    <i class="bi bi-folder-x display-1 text-secondary mb-3 d-block"></i>
+    <h4 class="text-white mb-2">Nenhuma pasta encontrada</h4>
+    <p class="text-secondary mb-4">Crie sua primeira pasta para começar a organizar suas imagens.</p>
+    <%= link_to new_folder_path, class: "btn btn-primary btn-lg" do %>
+    <i class="bi bi-plus-lg me-2"></i>
+    Criar Pasta
+    <% end %>
+  </div>
+</div>
+<% end %>
