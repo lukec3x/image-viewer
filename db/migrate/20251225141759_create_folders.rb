@@ -1,6 +1,8 @@
 class CreateFolders < ActiveRecord::Migration[8.0]
   def change
-    create_table :folders do |t|
+    enable_extension 'pgcrypto' unless extension_enabled?('pgcrypto')
+
+    create_table :folders, id: :uuid do |t|
       t.string :name
       t.boolean :active
 

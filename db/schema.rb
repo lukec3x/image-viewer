@@ -10,22 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_25_153138) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_25_153138) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "pgcrypto"
 
-  create_table "folders", force: :cascade do |t|
-    t.string "name"
+  create_table "folders", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.boolean "active", default: true
     t.datetime "created_at", null: false
+    t.string "name"
     t.datetime "updated_at", null: false
   end
 
-  create_table "images", force: :cascade do |t|
-    t.string "title"
+  create_table "images", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.boolean "active", default: true
-    t.bigint "folder_id", null: false
     t.datetime "created_at", null: false
+    t.uuid "folder_id", null: false
+    t.string "title"
     t.datetime "updated_at", null: false
     t.index ["folder_id"], name: "index_images_on_folder_id"
   end
