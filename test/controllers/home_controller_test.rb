@@ -7,7 +7,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should get show" do
-    get home_show_url
+    get home_url(folders(:one))
     assert_response :success
   end
 end
