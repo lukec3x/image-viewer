@@ -12,7 +12,11 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "home#index"
 
-  resources :home, only: [ :index, :show ]
+  resources :home, only: [ :index, :show ] do
+    collection do
+      get :discover
+    end
+  end
 
   resources :folders
   resources :images
