@@ -94,7 +94,7 @@
   </nav>
 
   <main class="py-4">
-    <div class="container">
+    <div class="<%= content_for?(:full_width) ? 'container-fluid px-4 px-lg-5' : 'container' %>">
       <%= yield %>
     </div>
   </main>
