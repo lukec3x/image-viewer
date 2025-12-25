@@ -5,6 +5,6 @@ class HomeController < ApplicationController
 
   def show
     @folder = Folder.find(params[:id])
-    @images = @folder.images.active.order(:title)
+    @images = @folder.images.random.order(:title)
   end
 end
