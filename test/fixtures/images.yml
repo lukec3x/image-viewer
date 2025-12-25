@@ -2,7 +2,7 @@
 
 one:
   title: MyString
-  active: false
+  active: true
   folder: one
 
 two:

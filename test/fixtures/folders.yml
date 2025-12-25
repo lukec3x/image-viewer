@@ -2,7 +2,7 @@
 
 one:
   name: MyString
-  active: false
+  active: true
 
 two:
   name: MyString
