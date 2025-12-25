@@ -1,5 +1,6 @@
 module ApplicationHelper
   def image_url_for(image)
-    file_image_path(image)
+    base_url = ENV.fetch("NGINX_IMAGE_URL")
+    "#{base_url}#{image.folder.name}/#{image.title}"
   end
 end

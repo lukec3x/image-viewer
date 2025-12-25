@@ -18,6 +18,23 @@ services:
     networks:
       - image_viewer_network
 
+  nginx:
+    image: nginx:alpine
+    container_name: image_viewer_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ${IMAGE_PATH:-/tmp/images}:/data/images:ro
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t 2>/dev/null && kill -0 $(cat /var/run/nginx.pid) 2>/dev/null"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    networks:
+      - image_viewer_network
+
   web:
     build:
       context: .

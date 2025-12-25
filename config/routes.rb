@@ -15,9 +15,5 @@ Rails.application.routes.draw do
   resources :home, only: [ :index, :show ]
 
   resources :folders
-  resources :images do
-    member do
-      get :file
-    end
-  end
+  resources :images
 end
