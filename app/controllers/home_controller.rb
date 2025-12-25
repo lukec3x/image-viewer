@@ -13,6 +13,6 @@ class HomeController < ApplicationController
                    .where(folder: Folder.active)
                    .active
                    .order(Arel.sql("RANDOM()"))
-                   .limit(24)
+                   .limit(72)
   end
 end
