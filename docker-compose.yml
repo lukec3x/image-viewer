@@ -23,6 +23,8 @@ services:
       context: .
       dockerfile: Dockerfile.dev
     container_name: image_viewer_web
+    env_file:
+      - .env
     environment:
       RAILS_ENV: development
       DATABASE_HOST: db
