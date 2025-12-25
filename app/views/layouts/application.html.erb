@@ -1,28 +1,95 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= content_for(:title) || "Image Viewer" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+<html lang="pt-BR" data-bs-theme="dark">
 
-    <%= yield :head %>
+<head>
+  <title><%= content_for(:title) || "Image Viewer" %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+  <%= yield :head %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
-  </head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <body>
-    <%= yield %>
-  </body>
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+
+  <style>
+    :root {
+      --color-bg: #0a0a0f;
+      --color-surface: #12121a;
+      --color-surface-hover: #1a1a25;
+      --color-border: #2a2a3a;
+    }
+
+    * {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: var(--color-bg) !important;
+    }
+
+    .navbar-custom {
+      background: rgba(18, 18, 26, 0.8) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border) !important;
+    }
+
+    .card-custom {
+      background: var(--color-surface) !important;
+      border-color: var(--color-border) !important;
+      transition: all 0.3s ease;
+    }
+
+    .card-custom:hover {
+      background: var(--color-surface-hover) !important;
+      transform: translateY(-4px);
+      border-color: var(--bs-primary) !important;
+    }
+
+    .surface-bg {
+      background: var(--color-surface) !important;
+      border-color: var(--color-border) !important;
+    }
+
+    .folder-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--bs-primary), var(--bs-purple));
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-dark navbar-custom sticky-top">
+    <div class="container">
+      <%= link_to root_path, class: "navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" do %>
+      <i class="bi bi-images text-primary"></i>
+      Image Viewer
+      <% end %>
+      <div class="d-flex gap-2">
+        <%= link_to new_folder_path, class: "btn btn-primary" do %>
+        <i class="bi bi-plus-lg me-1"></i>
+        Nova Pasta
+        <% end %>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-4">
+    <div class="container">
+      <%= yield %>
+    </div>
+  </main>
+</body>
+
 </html>
