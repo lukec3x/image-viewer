@@ -23,6 +23,14 @@ class FoldersControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to folder_url(Folder.last)
   end
 
+  test "should not create folder without name" do
+    assert_no_difference("Folder.count") do
+      post folders_url, params: { folder: { active: @folder.active, name: "" } }
+    end
+
+    assert_response :unprocessable_entity
+  end
+
   test "should show folder" do
     get folder_url(@folder)
     assert_response :success
@@ -36,6 +44,11 @@ class FoldersControllerTest < ActionDispatch::IntegrationTest
   test "should update folder" do
     patch folder_url(@folder), params: { folder: { active: @folder.active, name: @folder.name } }
     assert_redirected_to folder_url(@folder)
+  end
+
+  test "should not update folder without name" do
+    patch folder_url(@folder), params: { folder: { active: @folder.active, name: "" } }
+    assert_response :unprocessable_entity
   end
 
   test "should destroy folder" do
