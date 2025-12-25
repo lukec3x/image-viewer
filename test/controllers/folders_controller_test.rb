@@ -20,7 +20,7 @@ class FoldersControllerTest < ActionDispatch::IntegrationTest
       post folders_url, params: { folder: { active: @folder.active, name: @folder.name } }
     end
 
-    assert_redirected_to folder_url(Folder.last)
+    assert_redirected_to folder_url(Folder.order(:created_at).last)
   end
 
   test "should not create folder without name" do

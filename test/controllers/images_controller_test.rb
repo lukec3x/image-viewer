@@ -20,7 +20,7 @@ class ImagesControllerTest < ActionDispatch::IntegrationTest
       post images_url, params: { image: { active: @image.active, folder_id: @image.folder_id, title: @image.title } }
     end
 
-    assert_redirected_to image_url(Image.last)
+    assert_redirected_to image_url(Image.order(:created_at).last)
   end
 
   test "should not create image without title" do
