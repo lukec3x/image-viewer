@@ -27,29 +27,31 @@
 </div>
 
 <% if @images.any? %>
-<div class="discover-grid">
-  <% @images.each do |image| %>
-  <div class="discover-item">
-    <%= link_to image_path(image), class: "text-decoration-none" do %>
-    <div class="card card-custom border rounded-3 overflow-hidden">
-      <div class="image-wrapper bg-dark position-relative">
-        <img src="<%= image_url_for(image) %>" class="discover-image" alt="<%= image.title %>" loading="lazy">
-        <div class="folder-badge position-absolute top-0 start-0 m-2">
-          <span class="badge bg-dark bg-opacity-75 d-flex align-items-center gap-1">
-            <i class="bi bi-folder-fill text-primary"></i>
-            <%= image.folder.name %>
-          </span>
+<div class="images-full-width">
+  <div class="d-flex flex-wrap gap-3 align-items-start justify-content-center px-3">
+    <% @images.each do |image| %>
+    <div class="image-container">
+      <%= link_to image_path(image), class: "text-decoration-none" do %>
+      <div class="card card-custom border rounded-3 overflow-hidden">
+        <div class="bg-dark position-relative">
+          <img src="<%= image_url_for(image) %>" class="image-real-size" alt="<%= image.title %>" loading="lazy">
+          <div class="folder-badge position-absolute top-0 start-0 m-2">
+            <span class="badge bg-dark bg-opacity-75 d-flex align-items-center gap-1">
+              <i class="bi bi-folder-fill text-primary"></i>
+              <%= image.folder.name %>
+            </span>
+          </div>
+        </div>
+        <div class="card-body py-2">
+          <h6 class="card-title mb-0 text-white fw-semibold text-truncate" style="max-width: 200px;">
+            <%= image.title %>
+          </h6>
         </div>
       </div>
-      <div class="card-body py-2">
-        <h6 class="card-title mb-0 text-white fw-semibold text-truncate">
-          <%= image.title %>
-        </h6>
-      </div>
+      <% end %>
     </div>
     <% end %>
   </div>
-  <% end %>
 </div>
 
 <div class="container text-center mt-4">
@@ -65,29 +67,22 @@
     overflow-x: hidden;
   }
 
-  .discover-grid {
-    column-count: 1;
-    column-gap: 1.5rem;
+  .images-full-width {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
-  .discover-item {
-    break-inside: avoid;
-    margin-bottom: 1.5rem;
-  }
-
-  .discover-image {
-    width: 100%;
+  .image-real-size {
+    max-height: calc(100vh - 250px);
+    width: auto;
     height: auto;
     display: block;
-    transition: transform 0.3s ease;
   }
 
-  .card-custom:hover .discover-image {
-    transform: scale(1.03);
-  }
-
-  .image-wrapper {
-    overflow: hidden;
+  .image-container {
+    flex-shrink: 0;
   }
 
   .folder-badge .badge {
@@ -101,48 +96,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  @media (min-width: 576px) {
-    .discover-grid {
-      column-count: 2;
-    }
-  }
-
-  @media (min-width: 992px) {
-    .discover-grid {
-      column-count: 3;
-    }
-  }
-
-  @media (min-width: 1400px) {
-    .discover-grid {
-      column-count: 4;
-    }
-  }
-
-  @media (min-width: 1800px) {
-    .discover-grid {
-      column-count: 5;
-    }
-  }
-
-  @media (min-width: 2200px) {
-    .discover-grid {
-      column-count: 6;
-    }
-  }
-
-  @media (min-width: 2800px) {
-    .discover-grid {
-      column-count: 7;
-    }
-  }
-
-  @media (min-width: 3400px) {
-    .discover-grid {
-      column-count: 8;
-    }
   }
 </style>
 <% else %>
