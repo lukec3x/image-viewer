@@ -19,5 +19,5 @@ Rails.application.routes.draw do
   end
 
   resources :folders
-  resources :images
+  resources :images, except: [ :index ]
 end

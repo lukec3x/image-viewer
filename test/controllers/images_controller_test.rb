@@ -5,11 +5,6 @@ class ImagesControllerTest < ActionDispatch::IntegrationTest
     @image = images(:one)
   end
 
-  test "should get index" do
-    get images_url
-    assert_response :success
-  end
-
   test "should get new" do
     get new_image_url
     assert_response :success
@@ -56,6 +51,6 @@ class ImagesControllerTest < ActionDispatch::IntegrationTest
       delete image_url(@image)
     end
 
-    assert_redirected_to images_url
+    assert_redirected_to home_path(@image.folder)
   end
 end

@@ -1,11 +1,6 @@
 class ImagesController < ApplicationController
   before_action :set_image, only: %i[ show edit update destroy ]
 
-  # GET /images or /images.json
-  def index
-    @images = Image.includes(:folder).all
-  end
-
   # GET /images/1 or /images/1.json
   def show
   end
@@ -49,10 +44,11 @@ class ImagesController < ApplicationController
 
   # DELETE /images/1 or /images/1.json
   def destroy
+    folder = @image.folder
     @image.destroy!
 
     respond_to do |format|
-      format.html { redirect_to images_path, notice: "Image was successfully destroyed.", status: :see_other }
+      format.html { redirect_to home_path(folder), notice: "Image was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end

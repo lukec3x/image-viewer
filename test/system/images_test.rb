@@ -3,15 +3,16 @@ require "application_system_test_case"
 class ImagesTest < ApplicationSystemTestCase
   setup do
     @image = images(:one)
+    @folder = folders(:one)
   end
 
-  test "visiting the index" do
-    visit images_url
-    assert_selector "h1", text: "Images"
+  test "images index route should not exist" do
+    visit "/images"
+    assert_text "No route matches"
   end
 
-  test "should create image" do
-    visit images_url
+  test "should create image from folder page" do
+    visit home_url(@folder)
     click_on "New Image"
 
     check "Active" if @image.active
