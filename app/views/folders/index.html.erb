@@ -11,12 +11,12 @@
   <div>
     <h1 class="fw-bold display-6 mb-2">
       <i class="bi bi-folder2-open me-2 text-primary"></i>
-      Minhas Pastas
+      My Folders
     </h1>
-    <p class="text-secondary">Organize e visualize suas imagens em coleções</p>
+    <p class="text-secondary">Organize and view your images in collections</p>
   </div>
   <%= link_to new_folder_path, class: "btn btn-primary" do %>
-  <i class="bi bi-plus-lg me-2"></i>Nova pasta
+  <i class="bi bi-plus-lg me-2"></i>New folder
   <% end %>
 </div>
 
@@ -33,11 +33,11 @@
       <div class="d-flex justify-content-between align-items-center">
         <span class="text-secondary small">
           <i class="bi bi-image me-1"></i>
-          <%= folder.images.count %> <%= folder.images.count == 1 ? 'imagem' : 'imagens' %>
+          <%= folder.images.count %> <%= folder.images.count == 1 ? 'image' : 'images' %>
         </span>
         <span class="badge <%= folder.active? ? 'text-bg-success' : 'text-bg-danger' %>">
           <i class="bi <%= folder.active? ? 'bi-check-circle' : 'bi-x-circle' %> me-1"></i>
-          <%= folder.active? ? 'Ativa' : 'Inativa' %>
+          <%= folder.active? ? 'Active' : 'Inactive' %>
         </span>
       </div>
     </div>
@@ -50,11 +50,11 @@
   <div class="text-secondary mb-3">
     <i class="bi bi-folder-x display-1"></i>
   </div>
-  <h2 class="fw-semibold fs-4 mb-2">Nenhuma pasta encontrada</h2>
-  <p class="text-secondary mb-4">Comece criando sua primeira pasta para organizar suas imagens.</p>
+  <h2 class="fw-semibold fs-4 mb-2">No folders found</h2>
+  <p class="text-secondary mb-4">Start by creating your first folder to organize your images.</p>
   <%= link_to new_folder_path, class: "btn btn-primary btn-lg" do %>
   <i class="bi bi-plus-lg me-2"></i>
-  Criar primeira pasta
+  Create first folder
   <% end %>
 </div>
 <% end %>
