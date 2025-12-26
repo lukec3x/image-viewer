@@ -10,4 +10,9 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     get home_url(folders(:one))
     assert_response :success
   end
+
+  test "should get discover" do
+    get discover_home_index_url
+    assert_response :success
+  end
 end
