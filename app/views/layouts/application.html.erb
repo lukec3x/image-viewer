@@ -95,6 +95,20 @@
 
   <main class="py-4">
     <div class="<%= content_for?(:full_width) ? 'container-fluid px-4 px-lg-5' : 'container' %>">
+      <% if notice.present? %>
+      <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+        <i class="bi bi-check-circle me-2"></i>
+        <%= notice %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      <% end %>
+      <% if alert.present? %>
+      <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+        <i class="bi bi-exclamation-circle me-2"></i>
+        <%= alert %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      <% end %>
       <%= yield %>
     </div>
   </main>

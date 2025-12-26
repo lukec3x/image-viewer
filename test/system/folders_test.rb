@@ -7,19 +7,19 @@ class FoldersTest < ApplicationSystemTestCase
 
   test "visiting the index" do
     visit folders_url
-    assert_selector "h1", text: "Minhas Pastas"
+    assert_selector "h1", text: "My Folders"
   end
 
   test "should create folder" do
     visit folders_url
-    click_on "Nova pasta"
+    click_on "New Folder"
 
     check "Active" if @folder.active
     fill_in "Name", with: @folder.name
     click_on "Create Folder"
 
     assert_text "Folder was successfully created"
-    click_on "Back to folders"
+    click_on "Back"
   end
 
   test "should update Folder" do

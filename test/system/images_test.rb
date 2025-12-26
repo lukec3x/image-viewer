@@ -12,7 +12,7 @@ class ImagesTest < ApplicationSystemTestCase
 
   test "should create image" do
     visit images_url
-    click_on "New image"
+    click_on "New Image"
 
     check "Active" if @image.active
     fill_in "Folder", with: @image.folder_id
