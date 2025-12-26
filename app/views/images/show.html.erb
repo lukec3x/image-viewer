@@ -1,10 +1,73 @@
-<p style="color: green"><%= notice %></p>
+<% if notice.present? %>
+<div class="alert alert-success alert-dismissible fade show" role="alert">
+  <i class="bi bi-check-circle me-2"></i>
+  <%= notice %>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+<% end %>
 
-<%= render @image %>
+<div class="mb-4">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+    <div>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><%= link_to "Home", root_path, class: "text-primary text-decoration-none" %></li>
+          <li class="breadcrumb-item"><%= link_to @image.folder.name, home_path(@image.folder), class: "text-primary text-decoration-none" %></li>
+          <li class="breadcrumb-item active text-white" aria-current="page"><%= @image.title %></li>
+        </ol>
+      </nav>
+      <h1 class="fw-bold mb-1">
+        <i class="bi bi-image text-primary me-2"></i>
+        <%= @image.title %>
+      </h1>
+      <p class="text-secondary mb-0">
+        <i class="bi bi-folder me-1"></i>
+        <%= @image.folder.name %>
+      </p>
+    </div>
+    <div class="d-flex gap-2">
+      <%= link_to edit_image_path(@image), class: "btn btn-outline-primary" do %>
+      <i class="bi bi-pencil me-1"></i>
+      Edit
+      <% end %>
+      <%= button_to image_path(@image), method: :delete, class: "btn btn-outline-danger", data: { turbo_confirm: "Are you sure you want to delete this image?" } do %>
+      <i class="bi bi-trash me-1"></i>
+      Delete
+      <% end %>
+    </div>
+  </div>
+</div>
 
-<div>
-  <%= link_to "Edit this image", edit_image_path(@image) %> |
-  <%= link_to "Back to images", images_path %>
+<div class="image-viewer-container">
+  <div class="card card-custom border rounded-3 overflow-hidden">
+    <div class="bg-dark text-center p-3">
+      <img src="<%= image_url_for(@image) %>" class="image-full-view" alt="<%= @image.title %>" loading="lazy">
+    </div>
+  </div>
+</div>
 
-  <%= button_to "Destroy this image", @image, method: :delete %>
+<style>
+  .image-viewer-container {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 1rem;
+  }
+
+  .image-full-view {
+    max-width: 100%;
+    max-height: calc(100vh - 280px);
+    height: auto;
+    width: auto;
+    object-fit: contain;
+    border-radius: 0.375rem;
+  }
+</style>
+
+<div class="mt-4">
+  <%= link_to home_path(@image.folder), class: "btn btn-outline-secondary" do %>
+  <i class="bi bi-arrow-left me-1"></i>
+  Back to folder
+  <% end %>
 </div>
