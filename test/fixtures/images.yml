@@ -1,11 +1,21 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  title: MyString
+  title: sunset.jpg
   active: true
   folder: one
 
 two:
-  title: MyString
+  title: mountain.jpg
   active: false
   folder: two
+
+three:
+  title: beach.jpg
+  active: true
+  folder: one
+
+four:
+  title: forest.jpg
+  active: true
+  folder: three
