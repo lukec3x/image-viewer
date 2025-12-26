@@ -91,31 +91,6 @@ docker-compose exec web rails test
 docker-compose down
 ```
 
-## Project Structure
-
-```
-├── app/
-│   ├── controllers/
-│   │   ├── folders_controller.rb
-│   │   ├── home_controller.rb
-│   │   └── images_controller.rb
-│   ├── models/
-│   │   ├── folder.rb
-│   │   └── image.rb
-│   └── views/
-│       ├── folders/
-│       ├── home/
-│       ├── images/
-│       └── layouts/
-├── config/
-├── db/
-├── docker-compose.yml
-├── Dockerfile
-├── Dockerfile.dev
-└── nginx/
-    └── nginx.conf
-```
-
 ## Nginx Configuration
 
 Nginx is used to efficiently serve images. Configure the images path through the `IMAGE_PATH` variable in `.env`.
