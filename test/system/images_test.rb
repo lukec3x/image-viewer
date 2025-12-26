@@ -15,10 +15,10 @@ class ImagesTest < ApplicationSystemTestCase
     visit home_url(@folder)
     click_on "New Image"
 
-    check "Active" if @image.active
-    fill_in "Folder", with: @image.folder_id
-    fill_in "Title", with: @image.title
-    click_on "Create Image"
+    fill_in "Title", with: "New Test Image"
+    select @folder.name, from: "Folder"
+    check "Active"
+    click_on "Save Image"
 
     assert_text "Image was successfully created"
     click_on "Back"
@@ -26,12 +26,12 @@ class ImagesTest < ApplicationSystemTestCase
 
   test "should update Image" do
     visit image_url(@image)
-    click_on "Edit this image", match: :first
+    click_on "Edit", match: :first
 
-    check "Active" if @image.active
-    fill_in "Folder", with: @image.folder_id
-    fill_in "Title", with: @image.title
-    click_on "Update Image"
+    fill_in "Title", with: "Updated Title"
+    select @folder.name, from: "Folder"
+    check "Active"
+    click_on "Save Image"
 
     assert_text "Image was successfully updated"
     click_on "Back"
@@ -39,7 +39,9 @@ class ImagesTest < ApplicationSystemTestCase
 
   test "should destroy Image" do
     visit image_url(@image)
-    click_on "Destroy this image", match: :first
+    accept_confirm do
+      click_on "Delete", match: :first
+    end
 
     assert_text "Image was successfully destroyed"
   end
