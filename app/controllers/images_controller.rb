@@ -8,6 +8,8 @@ class ImagesController < ApplicationController
   # GET /images/new
   def new
     @image = Image.new
+    @image.folder_id = params[:folder_id] if params[:folder_id].present?
+    @folder = Folder.find_by(id: params[:folder_id])
   end
 
   # GET /images/1/edit

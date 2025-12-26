@@ -1,32 +1,36 @@
-<%= form_with(model: image) do |form| %>
-  <% if image.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(image.errors.count, "error") %> prohibited this image from being saved:</h2>
+<%= form_with(model: image, class: "needs-validation") do |form| %>
+<% if image.errors.any? %>
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+  <i class="bi bi-exclamation-triangle me-2"></i>
+  <strong><%= pluralize(image.errors.count, "error") %> prohibited this image from being saved:</strong>
+  <ul class="mb-0 mt-2">
+    <% image.errors.each do |error| %>
+    <li><%= error.full_message %></li>
+    <% end %>
+  </ul>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+<% end %>
 
-      <ul>
-        <% image.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<div class="mb-3">
+  <%= form.label :title, class: "form-label text-white" %>
+  <%= form.text_field :title, class: "form-control", placeholder: "Enter image title" %>
+</div>
 
-  <div>
-    <%= form.label :title, style: "display: block" %>
-    <%= form.text_field :title %>
+<div class="mb-3">
+  <%= form.label :folder_id, "Folder", class: "form-label text-white" %>
+  <%= form.collection_select :folder_id, Folder.all, :id, :name, {}, { class: "form-select" } %>
+</div>
+
+<div class="mb-4">
+  <div class="form-check form-switch">
+    <%= form.check_box :active, class: "form-check-input", role: "switch" %>
+    <%= form.label :active, class: "form-check-label text-white" %>
   </div>
+  <small class="text-secondary">Active images are visible in the folder view</small>
+</div>
 
-  <div>
-    <%= form.label :active, style: "display: block" %>
-    <%= form.checkbox :active %>
-  </div>
-
-  <div>
-    <%= form.label :folder_id, style: "display: block" %>
-    <%= form.text_field :folder_id %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
+<div class="d-grid gap-2 d-md-flex">
+  <%= form.submit "Save Image", class: "btn btn-primary" %>
+</div>
 <% end %>
