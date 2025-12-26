@@ -8,7 +8,7 @@ class HomeTest < ApplicationSystemTestCase
 
   test "visiting the index" do
     visit root_url
-    assert_selector "h1", text: "Minhas Pastas"
+    assert_selector "h1", text: "My Folders"
   end
 
   test "should display active folders on index" do
@@ -21,12 +21,12 @@ class HomeTest < ApplicationSystemTestCase
     click_on @folder.name
 
     assert_selector "h1", text: @folder.name
-    assert_text "imagens nesta pasta"
+    assert_text "images in this folder"
   end
 
   test "should display breadcrumb on folder show" do
     visit home_url(@folder)
-    assert_link "Início"
+    assert_link "Home"
     assert_text @folder.name
   end
 
@@ -37,13 +37,13 @@ class HomeTest < ApplicationSystemTestCase
 
   test "should navigate back to index from folder show" do
     visit home_url(@folder)
-    click_on "Voltar"
+    click_on "Back"
 
-    assert_selector "h1", text: "Minhas Pastas"
+    assert_selector "h1", text: "My Folders"
   end
 
   test "should have link to add new image" do
     visit home_url(@folder)
-    assert_link "Nova Imagem"
+    assert_link "New Image"
   end
 end
